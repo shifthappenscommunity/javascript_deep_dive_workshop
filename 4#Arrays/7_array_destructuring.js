@@ -47,15 +47,6 @@ console.log(firstEl);     // 1
 console.log(secondEl);    // 2
 console.log(remaining); // [3, 4, 5]
 
-// Real-world example: Pagination
-const allItems = ['item1', 'item2', 'item3', 'item4', 'item5'];
-
-// Get first page and remaining
-const [firstItem, secondItem, ...nextPage] = allItems;
-
-console.log('Current page:', [firstItem, secondItem]);
-console.log('Next page:', nextPage);
-
 // --- Section 3: Swapping variables
 let x = 1;
 let y = 2;

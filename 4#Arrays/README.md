@@ -38,18 +38,13 @@ Arrays allow you to store and manipulate collections of data. You'll learn how t
    - Validating array contents
    - Practical use cases
 
-6. **Chaining Methods**
-   - Combining multiple array operations
-   - Building data transformation pipelines
-   - Performance considerations
-
-7. **Spread Operator**
+6. **Spread Operator**
    - Array copying and cloning
    - Combining arrays
    - Converting iterables to arrays
    - Shallow vs deep copies
 
-8. **Array Destructuring**
+7. **Array Destructuring**
    - Extracting values from arrays
    - Rest parameters in destructuring
    - Swapping variables
@@ -62,10 +57,9 @@ Arrays allow you to store and manipulate collections of data. You'll learn how t
 - [3_array_methods_non_mutating.js](./3_array_methods_non_mutating.js) - Functional array methods
 - [4_array_searching.js](./4_array_searching.js) - Finding and checking elements
 - [5_array_testing.js](./5_array_testing.js) - Testing array contents with `every()` and `some()`
-- [6_chaining_methods.js](./6_chaining_methods.js) - Combining operations
-- [7_spread_operator.js](./7_spread_operator.js) - Spreading and copying arrays
-- [8_array_destructuring.js](./8_array_destructuring.js) - Extracting values from arrays
-- [9_exercises.js](./9_exercises.js) - Practice exercises
+- [6_spread_operator.js](./6_spread_operator.js) - Spreading and copying arrays
+- [7_array_destructuring.js](./7_array_destructuring.js) - Extracting values from arrays
+- [8_exercises.js](./8_exercises.js) - Practice exercises
 - [solutions.js](./solutions.js) - Exercise solutions
 
 ## Key Concepts to Master
@@ -228,7 +222,7 @@ Practice what you've learned:
 - Method chaining problems
 
 Files:
-- [9_exercises.js](./9_exercises.js) - Work through these exercises
+- [8_exercises.js](./8_exercises.js) - Work through these exercises
 - [solutions.js](./solutions.js) - Check your solutions here
 
 ## Learning Path
@@ -238,10 +232,9 @@ Files:
 3. [3_array_methods_non_mutating.js](./3_array_methods_non_mutating.js) - Master map, filter, reduce
 4. [4_array_searching.js](./4_array_searching.js) - Find elements efficiently
 5. [5_array_testing.js](./5_array_testing.js) - Test array contents
-6. [6_chaining_methods.js](./6_chaining_methods.js) - Combine operations
-7. [7_spread_operator.js](./7_spread_operator.js) - Copy and combine arrays
-8. [8_array_destructuring.js](./8_array_destructuring.js) - Extract values elegantly
-9. Complete the exercises!
+6. [6_spread_operator.js](./6_spread_operator.js) - Copy and combine arrays
+7. [7_array_destructuring.js](./7_array_destructuring.js) - Extract values elegantly
+8. Complete the exercises!
 
 ## Tips for Workshop Participants
 

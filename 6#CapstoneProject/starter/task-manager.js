@@ -367,3 +367,11 @@ console.log('Total tasks:', tasks.length);
 console.log('High priority tasks:', getTasks({ priority: 'high' }).length);
 console.log('User 1 workload:', getUserWorkload('user-1'));
 */
+switch (format) {
+  case 'short': return date.toLocaleDateString();
+  case 'long': return date.toLocaleDateString(undefined, {
+    year: 'numeric', month: 'long', day: 'numeric'
+  });
+  case 'relative': { /* λογική relative */ }
+  default: throw new Error(`Άγνωστο format: ${format}`);
+}

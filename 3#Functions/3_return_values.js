@@ -35,7 +35,7 @@ console.log(emptyReturn()); // undefined
 // Automatic Semicolon Insertion
 // This looks fine but breaks!
 function getObject() {
-  return 
+  return
   {
     name: 'Alice'
   };

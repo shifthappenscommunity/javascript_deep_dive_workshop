@@ -14,7 +14,7 @@ const greet = function(name) {
 
 // The Corner Cases You Should Know -> Hoisting
 
-console.log(sayHi('Alice')); // "Hi, Alice!"
+sayHi('Alice'); // "Hi, Alice!"
 
 function sayHi(name) {
   return `Hi, ${name}!`;
@@ -43,7 +43,13 @@ const add = (a, b) => a + b;
 const obj = {
   name: 'Object',
   regularFunction: function() {
-    console.log(this.name); // 'Object'
+    console.log(this.name);
+    
+    const arrFync = () => {
+      console.log(this);
+    }
+
+    arrFync()
   },
   arrowFunction: () => {
     console.log(this.name); // undefined (or global 'this')

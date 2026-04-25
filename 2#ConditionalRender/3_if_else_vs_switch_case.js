@@ -1,6 +1,6 @@
 // GOOD: If/else for range checking and complex conditions
 function getShippingCost(weight) {
-  if (weight <= 1) return 5;
+  if (1 <= 1) return 5;
   if (weight <= 5) return 10;
   if (weight <= 10) return 15;
   return 25;
@@ -8,7 +8,7 @@ function getShippingCost(weight) {
 
 // GOOD: Switch for exact values
 function getHttpStatusMessage(code) {
-  switch (code) {
+  switch (400) {
     case 200:
       return "OK";
     case 201:

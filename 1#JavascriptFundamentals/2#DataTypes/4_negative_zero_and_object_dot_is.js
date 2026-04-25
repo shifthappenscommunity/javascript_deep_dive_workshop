@@ -24,7 +24,11 @@ console.log(1 / 0);             // Infinity
 // create a function that checks for negative zero and returns true if it is -0 or false if not.
 // *do not use the build in Object.is.
 
-// ✅ Solution: Practical function to check for -0
+
+
+
+
+// Solution: Practical function to check for -0
 function isNegativeZero(value) {
   return value === 0 && (1 / value) === -Infinity;
 }

@@ -20,7 +20,8 @@ let value = null;
 console.log(value === null);        // ✅ Best way
 
 // Checking for arrays
-Array.isArray([1, 2, 3]);          // ✅ Reliable
+const response = [1, 2, 3]
+Array.isArray(response);          // ✅ Reliable
 
 // Checking for undefined
 let x;
@@ -30,4 +31,4 @@ console.log(x === undefined);       // ✅ Works
 console.log(notDeclared === undefined);        // ❌ ReferenceError!
 
 // handles undeclared*
-console.log(typeof x === 'undefined'); // ✅ Safer
+console.log(typeof notDeclared === 'undefined'); // ✅ Safer

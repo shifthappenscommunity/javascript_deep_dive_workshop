@@ -87,3 +87,16 @@ console.log(user2); // { name: 'Alice', age: 28, role: 'Developer' }
   Exercise (2 min):
   Create a Book object with properties: title, author, year, and isAvailable (boolean).
 */
+
+
+
+
+const year = "year"
+const value = "test"
+
+const book = {
+  title: "Title",
+  author: "author",
+  [year]: value,
+  isAvailable: true
+}

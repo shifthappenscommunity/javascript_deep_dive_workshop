@@ -54,6 +54,20 @@ console.log(index); // 0 (Laptop)
 const notFound = products.findIndex(p => p.price > 5000);
 console.log(notFound); // -1
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 // Real-world example: Updating item in array
 function updateProduct(id, updates) {
   const index = products.findIndex(p => p.id === id);

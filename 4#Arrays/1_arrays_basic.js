@@ -58,6 +58,6 @@ console.log(1 in sparse1); // false (!!)
 
 const numbers = [10, 20, 30, -1];
 // JavaScript doesn't support this (not an error, but wrong!
-console.log(numbers[-1]); // undefined (looks for property '-1')
+console.log(numbers[numbers.length -1]); // undefined (looks for property '-1')
 // Use at() instead
 console.log(numbers.at(-1)); // 30

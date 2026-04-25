@@ -1,6 +1,6 @@
 // --- Section 1: Adding Functions to Objects
 const calculator = {
-  value: 0,
+  value: 10,
   
   add: function(num) {
     this.value += num;
@@ -56,28 +56,11 @@ player.addPoints(10); // "Alice: 10" (works)
 
 // Problem: passing method as callback
 const addPointsFunc = player.addPoints;
-// addPointsFunc(5); // TypeError! 'this' is undefined
+addPointsFunc(5); // ": NaN" (does not work works)
 
 // Solution 1: Bind
 const boundFunc = player.addPoints.bind(player);
 boundFunc(5); // "Alice: 15" (works)
-
-// Solution 2: Arrow function wrapper
-setTimeout(() => player.addPoints(10), 1000); // Works!
-
-// Solution 3: Store reference to 'this'
-const game = {
-  currentPlayer: "Bob",
-  score: 0,
-  
-  addPoints(points) {
-    const self = this; // Store reference
-    setTimeout(function() {
-      self.score += points;
-      console.log(`${self.currentPlayer}: ${self.score}`);
-    }, 1000);
-  }
-};
 
 // Section 3: Method chaining
 const bankAccount = {
@@ -121,7 +104,7 @@ const user = {
   // Setter - assigned like a property
   set fullName(value) {
     const parts = value.split(' ');
-    this.firstName = parts[0];
+    this.firstName = parts[0] || '';
     this.lastName = parts[1] || '';
   },
   
@@ -149,10 +132,41 @@ console.log(user.lastName);  // 'Johnson'
 
 // Setter with validation
 user.age = 30;    // Works
-// user.age = -5; // Throws Error: Invalid age
+user.age = -5; // Throws Error: Invalid age
 
 /*
   Exercise (2 min):
-  Create a shoppingCart object with methods: addItem(item, price), removeItem(price),
+  Create a shoppingCart object with methods: addItem(item, price), removeItem(item),
   and getTotal(). Make methods chainable.
 */
+
+
+
+const shoppingCart = {
+  items: [],
+
+  addItem(item, price) {
+    this.items.push({item, price});
+    return this;
+  },
+
+  removeItem(item) {
+    this.items = this.items.filter(item => item.item !== item);
+    return this;
+  },
+
+  getTotal() {
+    const total = this.items.reduce((total, item) => total + item.price, 0);
+    return this;
+  }
+
+}
+
+
+shoppingCart
+  .addItem("apple", 2)
+  .addItem("bread", 2)
+  .addItem("Milk", 2)
+  .addItem("water", 2)
+  .removeItem("Milk")
+  .getTotal();

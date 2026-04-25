@@ -24,10 +24,6 @@ if (hasErrors) {
   console.log('Please fix errors before submitting');
 }
 
-// Check if any field is empty
-const hasEmptyFields = formFields.some(field => field.value === '');
-console.log(hasEmptyFields); // true
-
 // Section 2: every() - All must pass
 const ages = [25, 30, 35, 40];
 
@@ -38,6 +34,7 @@ console.log(allAdults); // true
 // Check if everyone is senior
 const allSeniors = ages.every(age => age >= 65);
 console.log(allSeniors); // false
+
 
 // Real-world example: Form validation
 const permissions = [
@@ -57,5 +54,5 @@ const editAllButton = canEditAll ? 'enabled' : 'disabled';
 // some() returns false for empty array
 console.log([].some(x => x > 0)); // false
 
-// every() returns true for empty array (vacuous truth)
+// every() returns true for empty array
 console.log([].every(x => x > 0)); // true

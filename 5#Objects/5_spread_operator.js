@@ -111,3 +111,15 @@ const obj5 = { ...[1, 2, 3] };  // { 0: 1, 1: 2, 2: 3 }
   Create a function that takes two objects and merges them, but only includes
   properties from the second object if they don't exist in the first.
  */
+
+
+
+
+
+  
+function mergePreferFirst(first, second) {
+  return { ...second, ...first };
+}
+
+// Example
+mergePreferFirst({ a: 1, b: 2 }, { b: 99, c: 3 }); // { a: 1, b: 2, c: 3 }

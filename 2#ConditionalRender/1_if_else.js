@@ -7,7 +7,7 @@ if (undefined) { }  // 5. undefined
 if (NaN) { }        // 6. Not a Number
 
 // EVERYTHING ELSE is truthy (These catch people off-guard):
-if ("0") { }        // ✓ truthy - string containing "0"
+if ("0") {}        // ✓ truthy - string containing "0"
 if ("false") { }    // ✓ truthy - string
 if ([]) { }         // ✓ truthy - empty array
 if ({}) { }         // ✓ truthy - empty object

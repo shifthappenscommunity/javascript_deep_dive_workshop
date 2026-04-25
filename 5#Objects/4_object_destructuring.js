@@ -68,7 +68,7 @@ const employee = {
 
 // Extract nested properties
 const {
-  firstName,
+  firstName = "Mike",
   contact: {
     email,
     address: { city }
@@ -160,3 +160,15 @@ console.log(safeUser); // { id: 1, name: 'Alice', email: 'alice@example.com', ro
   Write a function that takes a product object and destructures its name, price, and
   category (with default "General") from the parameters. 
 */
+
+const product = {
+  name: "Laptop",
+  price: 999,
+  category: "Electronics"
+}
+
+function getProduct({ name, price, category = "General"}) {
+  console.log(`${name}, ${price}, ${category}`);
+}
+
+getProduct(product);

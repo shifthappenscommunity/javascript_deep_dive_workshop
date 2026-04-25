@@ -48,9 +48,3 @@ console.log(String(obj));       // 'hello'
 console.log([1, 2, 3] + 4);     // '1,2,34'
 console.log([1] + [2]);         // '12'
 console.log([] + {});           // '[object Object]'
-
-// The infamous example
-console.log([] == ![]);         // true 🤯
-// Step by step:
-// ![] → false (array is truthy, negation makes it false)
-// [] == false → [] == 0 → "" == 0 → 0 == 0 → true

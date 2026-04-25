@@ -23,10 +23,14 @@ usersCopy[0].name = 'CHANGED';
 
 console.log(users[0].name); // 'CHANGED' - Objects are still referenced!
 
-// For deep copy, need different approach
-const deepCopy = users.map(user => ({ ...user }));
-deepCopy[0].name = 'Alice';
-console.log(users[0].name); // 'CHANGED' - originals unaffected now
+// For deep copy, need different approach: structuredClone()
+const deepCopy = structuredClone(users);
+deepCopy[0].address.city = "Thessaloniki";
+
+console.log(users[0].address.city); // "Athens"
+
+//JSON.parse(JSON.stringify())
+const deepCopy = JSON.parse(JSON.stringify(users)); //  Fails with methods, Date, undefined, Map, Set
 
 // --Section 2: Combining arrays
 const fruits = ['apple', 'banana'];
@@ -49,7 +53,8 @@ console.log(extended); // ['apple', 'banana', 'orange', 'carrot', 'broccoli']
 // React-style state management
 let todos = [
   { id: 1, text: 'Learn JS', done: false },
-  { id: 2, text: 'Build project', done: false }
+  { id: 2, text: 'Build project', done: false },
+  { id: 3, text: 'Deploy app', done: false }
 ];
 
 // Add new todo (immutable way)
@@ -75,14 +80,3 @@ console.log(todos);
 const str = 'hello';
 const chars = [...str];
 console.log(chars); // ['h', 'e', 'l', 'l', 'o']
-
-// NodeList to array (DOM elements)
-const divs = document.querySelectorAll('div');
-const divsArray = [...divs];
-divsArray.forEach(div => console.log(div));
-
-// Function arguments to array
-function sum(...numbers) {
-  return numbers.reduce((a, b) => a + b, 0);
-}
-console.log(sum(1, 2, 3, 4)); // 10

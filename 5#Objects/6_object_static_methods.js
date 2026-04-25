@@ -100,21 +100,6 @@ const merged = Object.assign({}, target, source1, source2);
 const merged2 = { ...target, ...source1, ...source2 };
 
 
-// Corner Case 2: Symbol properties
-const sym = Symbol("id");
-
-const obj = {
-  name: "Test",
-  [sym]: 123
-};
-
-console.log(Object.keys(obj));    // ["name"] - no symbols
-console.log(Object.values(obj));  // ["Test"] - no symbols
-console.log(Object.entries(obj)); // [["name", "Test"]] - no symbols
-
-// To get symbols
-console.log(Object.getOwnPropertySymbols(obj)); // [Symbol(id)]
-
 // --- Section 5: Object.freeze() and Object.seal()
 const config = {
   apiUrl: "https://api.example.com",
@@ -177,3 +162,25 @@ Exercise (3 min):
 Given an object with product names as keys and prices as values, write a function
 that returns the name of the most expensive product using Object.entries().
 */
+
+
+
+
+
+
+const products = {
+  apple: 1.5,
+  laptop: 999,
+  bread: 2.0,
+  phone: 699,
+  milk: 1.2,
+};
+
+function mostExpensive(products) {
+  return Object.entries(products)
+  .reduce((max, [name, price]) =>
+    price > max.price ? {name, price} : max
+  ,{ name: null, price: -Infinity}
+  )
+  .name
+}

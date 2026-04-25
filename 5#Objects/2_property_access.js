@@ -10,6 +10,7 @@ const user = {
 // Dot notation - cleaner, preferred when possible
 console.log(user.name); // 'Alice'
 console.log(user.age);  // 28
+console.log(user['job-title']);  // 28
 
 // Bracket notation - required for special characters
 console.log(user['job-title']);  // 'Senior Developer'
@@ -98,17 +99,13 @@ console.log(theme); // 'light'
 const result = profile.getName?.(); // undefined if getName doesn't exist
 
 // --- Section 4: Checking Property Existence
-const newUser = {
-  name: 'Alice',
-  age: 0,
-  active: false,
-  nickname: undefined
-};
+
 
 // Method 1: 'in' operator (checks own + inherited properties)
 console.log('name' in newUser);     // true
 console.log('email' in newUser);    // false
 console.log('toString' in newUser); // true (inherited)
+console.log('hasOwnProperty' in newUser); // true (inherited)
 
 // Method 2: hasOwnProperty (only own properties)
 console.log(newUser.hasOwnProperty('name'));     // true
@@ -128,6 +125,13 @@ if ('age' in newUser) {
   console.log('Has age'); // Correct! Runs even if age is 0
 }
 
+const newUser = {
+  name: 'Alice',
+  age: 0,
+  active: false,
+  nickname: undefined
+};
+
 // Corner case: undefined values
 console.log(newUser.nickname);              // undefined
 console.log('nickname' in newUser);         // true (property exists)
@@ -139,3 +143,17 @@ console.log('nonexistent' in newUser);      // false (property doesn't exist)
   Given an object, write a function that takes a property name as a string and
   returns the value safely (return "N/A" if property doesn't exist).
 */
+
+
+
+const person = {
+  name: "John",
+  age: 30,
+  city: "thessaloniki"
+}
+
+function getProperty(prop) {
+  return person[prop] ?? "N/A";
+}
+
+console.log(getProperty("name"));

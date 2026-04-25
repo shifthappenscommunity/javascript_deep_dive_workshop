@@ -25,14 +25,6 @@ const users = [
 const displayNames = users.map(user => `${user.firstName} ${user.lastName}`);
 console.log(displayNames); // ['John Doe', 'Jane Smith']
 
-// Transform for dropdown options
-const options = users.map(user => ({
-  value: user.firstName.toLowerCase(),
-  label: `${user.firstName} ${user.lastName} (${user.age})`
-}));
-console.log(options);
-// [{ value: 'john', label: 'John Doe (28)' }, ...]
-
 // --- Section 2:  filter() - Keep only what you need ---
 const numbers = [1, 2, 3, 4, 5, 6];
 
@@ -100,14 +92,6 @@ const nums = [1, 2, 3, 4, 5];
 const sum = nums.reduce((total, num) => total + num, 0);
 console.log(sum); // 15
 
-// Build an object from array
-const votes = ['yes', 'no', 'yes', 'yes', 'no'];
-const tally = votes.reduce((acc, vote) => {
-  acc[vote] = (acc[vote] || 0) + 1;
-  return acc;
-}, {});
-console.log(tally); // { yes: 3, no: 2 }
-
 // Real-world example with reduce(): Shopping cart total
 const cart = [
   { name: 'Laptop', price: 999, quantity: 1 },
@@ -115,25 +99,12 @@ const cart = [
   { name: 'Keyboard', price: 75, quantity: 1 }
 ];
 
-const total = cart.reduce((sum, item) => {
-  return sum + (item.price * item.quantity);
-}, 0);
+const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
 console.log(total); // 1124
-
-// Group products by price range
-const grouped = cart.reduce((groups, item) => {
-  const range = item.price > 100 ? 'expensive' : 'affordable';
-  if (!groups[range]) {
-    groups[range] = [];
-  }
-  groups[range].push(item);
-  return groups;
-}, {});
-console.log(grouped);
 
 // Corner case with reduce(): Empty array with no initial value
 // This will throw an error!
-// [].reduce((a, b) => a + b); // TypeError
+[].reduce((a, b) => a + b); // TypeError
 
 // Always provide initial value for safety
 const safeSum = [].reduce((a, b) => a + b, 0); // 0
@@ -142,24 +113,10 @@ const safeSum = [].reduce((a, b) => a + b, 0); // 0
 const tasks = ['Task 1', 'Task 2', 'Task 3'];
 
 // forEach doesn't return anything useful
-const result = tasks.forEach(task => console.log(task));
-console.log(result); // undefined
+tasks.forEach(task => console.log(task));
 
 // Use for side effects only
-const logs = [];
 tasks.forEach((task, index) => {
-  logs.push(`${index}: ${task}`);
+  `${index}: ${task}`;
 });
 console.log(logs); // ['0: Task 1', '1: Task 2', '2: Task 3']
-
-// When to use forEach() vs map():
-// ❌ Don't do this (use map instead)
-const doubled = [];
-[1, 2, 3].forEach(num => doubled.push(num * 2));
-
-// ✅ Do this
-const doubledSec = [1, 2, 3].map(num => num * 2);
-
-// ✅ forEach is good for DOM manipulation
-const elements = document.querySelectorAll('.item');
-elements.forEach(el => el.classList.add('active'));
